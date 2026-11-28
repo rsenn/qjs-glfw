@@ -123,7 +123,7 @@ static const JSCFunctionListEntry glfw_gamma_ramp_proto_funcs[] = {
 
 int
 glfw_gamma_ramp_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_gamma_ramp_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_gamma_ramp_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_gamma_ramp_class_id, &glfw_gamma_ramp_class_def);
 
   glfw_gamma_ramp_proto = JS_NewObject(ctx);

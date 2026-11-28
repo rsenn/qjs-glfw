@@ -123,7 +123,7 @@ static const JSCFunctionListEntry glfw_scale_proto_funcs[] = {
 
 int
 glfw_scale_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_scale_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_scale_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_scale_class_id, &glfw_scale_class_def);
 
   glfw_scale_proto = JS_NewObject(ctx);

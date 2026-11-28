@@ -19,7 +19,7 @@
 #ifndef VK_SUCCESS
 #define VK_SUCCESS 0
 #endif
-#include <quickjs.h>
+#include <quickjs-compat.h>
 #include <cutils.h>
 #include <stdio.h>
 #include <stdlib.h>

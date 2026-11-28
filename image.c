@@ -244,7 +244,7 @@ static const JSCFunctionListEntry glfw_image_proto_funcs[] = {
 
 int
 glfw_image_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_image_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_image_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_image_class_id, &glfw_image_class_def);
 
   glfw_image_proto = JS_NewObject(ctx);

@@ -117,7 +117,7 @@ static const JSCFunctionListEntry glfw_position_proto_funcs[] = {
 
 int
 glfw_position_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_position_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_position_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_position_class_id, &glfw_position_class_def);
 
   glfw_position_proto = JS_NewObject(ctx);

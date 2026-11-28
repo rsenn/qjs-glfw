@@ -71,7 +71,7 @@ static const JSCFunctionListEntry glfw_video_mode_proto_funcs[] = {
 
 int
 glfw_video_mode_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_video_mode_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_video_mode_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_video_mode_class_id, &glfw_video_mode_class_def);
 
   glfw_video_mode_proto = JS_NewObject(ctx);

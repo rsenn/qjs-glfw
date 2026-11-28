@@ -1209,7 +1209,7 @@ fail:
 int
 glfw_window_init(JSContext* ctx, JSModuleDef* m) {
 
-  JS_NewClassID(&glfw_window_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_window_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_window_class_id, &glfw_window_class_def);
 
   glfw_window_proto = JS_NewObject(ctx);

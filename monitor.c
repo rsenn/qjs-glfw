@@ -237,7 +237,7 @@ static const JSCFunctionListEntry glfw_monitor_funcs[] = {
 
 int
 glfw_monitor_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_monitor_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_monitor_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_monitor_class_id, &glfw_monitor_class_def);
 
   glfw_monitor_proto = JS_NewObject(ctx);

@@ -150,7 +150,7 @@ static const JSCFunctionListEntry glfw_workarea_proto_funcs[] = {
 
 int
 glfw_workarea_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_workarea_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_workarea_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_workarea_class_id, &glfw_workarea_class_def);
 
   glfw_workarea_proto = JS_NewObject(ctx);

@@ -129,7 +129,7 @@ static const JSCFunctionListEntry glfw_size_proto_funcs[] = {
 
 int
 glfw_size_init(JSContext* ctx, JSModuleDef* m) {
-  JS_NewClassID(&glfw_size_class_id);
+  JS_NewClassID(JS_GetRuntime(ctx), &glfw_size_class_id);
   JS_NewClass(JS_GetRuntime(ctx), glfw_size_class_id, &glfw_size_class_def);
 
   glfw_size_proto = JS_NewObject(ctx);
