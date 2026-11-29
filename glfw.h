@@ -6,6 +6,10 @@
 #include <emscripten/emscripten.h>
 #define GLFW_INCLUDE_ES3
 #endif
+// Android (Termux) has no desktop GL headers: glfw3.h includes the GLES3 ones instead
+#ifdef __ANDROID__
+#define GLFW_INCLUDE_ES3
+#endif
 // vulkan headers are optional (absent in e.g. the i686 MinGW sysroot): without them
 // glfw3.h declares the few Vk* types it needs itself
 #if defined(__has_include)
