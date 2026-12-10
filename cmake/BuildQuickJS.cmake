@@ -56,8 +56,10 @@ foreach(_pair "QUICKJS_GIT_URL;${_qjs_default_url}" "QUICKJS_GIT_URL_FALLBACK;${
         CACHE STRING "quickjs repository cloned by BUILD_QUICKJS" FORCE)
   endif()
 endforeach()
+# the qjs-modules modules whose libraries are missing (mysql, pq, ... on a cross target) are switched off instead of
+# failing the nested configure, only the engine is needed here
 set(QUICKJS_BUILD_OPTIONS
-    ""
+    "-DDEPS_MISSING=DISABLE"
     CACHE STRING "extra -D options for the quickjs configure, ';' separated")
 option(BUILD_QUICKJS_INSTALL "Install the quickjs built by BUILD_QUICKJS along with this project" ON)
 
@@ -240,14 +242,10 @@ function(quickjs_configure_args OUTVAR SRC)
     endif()
   endforeach()
 
-  # ng has no sibling projects and no -DMODULE_<X> options
-  file(
-    GLOB _siblings
-    RELATIVE "${SRC}"
-    "${SRC}/qjs-*")
-  foreach(_sibling ${_siblings})
-    string(REGEX REPLACE "^qjs-" "" _name "${_sibling}")
-    string(TOUPPER "${_name}" _name)
+  # the quickjs build would add_subdirectory() every qjs-* project, this one
+  # included, so all of them are switched off (ng has no such options, the
+  # unused -D is harmless)
+  foreach(_name GLFW NANOVG IMGUI FFI LWS MODULES OPENCV SOUND RGFW ORT DEBUGGER)
     list(APPEND _args "-DMODULE_${_name}=OFF")
   endforeach()
 
@@ -340,6 +338,10 @@ function(build_quickjs)
 
   if(NOT EXISTS "${_bdir}/CMakeCache.txt" OR NOT "${_old}" STREQUAL "${_hash}")
     message(STATUS "Configuring quickjs: ${_src} -> ${_bdir}")
+    # options cached by an earlier configure (e.g. MODULE_MODULES=OFF from when
+    # quickjs still had in-tree qjs-* siblings) would survive the changed
+    # arguments and break the configure, so start from a clean cache
+    file(REMOVE "${_bdir}/CMakeCache.txt")
     file(MAKE_DIRECTORY "${_bdir}")
     execute_process(
       COMMAND "${CMAKE_COMMAND}" -G "${CMAKE_GENERATOR}" ${_args} "${_src}"
